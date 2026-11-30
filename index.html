@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Cash ISA savings: the three pots, interest earned, and this year’s money in and out. Figures as at 30 November 2026.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Cash ISA">
+  <meta name="theme-color" content="#143528">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <title>Cash ISA</title>
+  <style>
+    :root {
+      --ink: #1a241c;
+      --muted: #5c665e;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --line: #e4d6c3;
+      --green: #143528;
+      --green-mid: #1f4d38;
+      --green-deep: #0c2419;
+      --red: #9b1d1d;
+      --gold: #c9a227;
+      --gold-soft: #f6e7b8;
+      --up: #0f6b57;
+      --shadow: 0 1px 3px rgba(20, 53, 40, 0.08);
+      --radius: 16px;
+      --serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background: #fff;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.08rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .page {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.15rem 0.95rem 2.4rem;
+    }
+    h1, h2 { font-family: var(--serif); line-height: 1.15; }
+    p, li, dd, dt { overflow-wrap: break-word; }
+    p { margin: 0 0 0.7rem; }
+    p:last-child { margin-bottom: 0; }
+
+    header.hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fffaf3;
+      padding: 1.4rem 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      border-bottom: 6px solid var(--gold);
+    }
+    header.hero h1 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin: 0 0 0.45rem;
+    }
+    header.hero .lede {
+      margin: 0;
+      color: #f6e7b8;
+      font-size: 1.02rem;
+      max-width: 34rem;
+    }
+    nav.jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.9rem 0 0;
+    }
+    nav.jump a {
+      background: rgba(255, 250, 243, 0.14);
+      border: 1px solid rgba(255, 250, 243, 0.28);
+      border-radius: 999px;
+      padding: 0.18rem 0.75rem;
+      color: #fffaf3;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    nav.jump a:hover, nav.jump a:focus-visible { text-decoration: underline; }
+
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    section.panel[id] { scroll-margin-top: 0.8rem; }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.35rem 1rem;
+      margin: 0 0 0.85rem;
+    }
+    .panel-head h2 {
+      margin: 0;
+      font-size: 1.4rem;
+      color: var(--green-deep);
+    }
+    .pot-balance {
+      margin: 0;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.15rem;
+      color: var(--green-deep);
+    }
+    .caption {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin: 0 0 0.8rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem;
+      margin: 0.85rem 0 0.2rem;
+    }
+    @media (min-width: 520px) {
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .metric.span { grid-column: 1 / -1; }
+    }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 0.8rem;
+      min-width: 0;
+    }
+    .metric .n {
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 5.5vw, 1.7rem);
+      font-weight: 700;
+      color: var(--green-deep);
+      font-variant-numeric: tabular-nums;
+    }
+    .metric .l { color: var(--muted); font-size: 0.88rem; margin-top: 0.08rem; }
+    .metric .d { color: var(--muted); font-size: 0.92rem; margin-top: 0.28rem; }
+
+    .tx {
+      padding: 0.7rem 0;
+      border-top: 1px solid var(--line);
+      min-width: 0;
+    }
+    .tx:first-of-type { border-top: 0; padding-top: 0.1rem; }
+    .tx-when { font-weight: 700; }
+    .tx-note { color: var(--muted); font-size: 0.95rem; margin: 0.15rem 0 0.35rem; }
+    .tx-facts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+      margin: 0;
+    }
+    @media (min-width: 520px) {
+      .tx-facts { grid-template-columns: 1fr 1fr; }
+    }
+    .tx-facts div {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      min-width: 0;
+    }
+    .tx-facts dt { color: var(--muted); margin: 0; }
+    .tx-facts dd {
+      margin: 0;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .in { color: var(--up); }
+    .out { color: var(--red); }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.95rem; padding: 0.5rem 0.5rem 0; }
+    footer p { margin: 0.35rem 0; }
+    .share-bar { margin: 0.8rem auto 0; }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-top: 0.6rem;
+    }
+    .share-btn, .open-browser {
+      font: inherit; font-weight: 700; font-size: 0.95rem;
+      border-radius: 999px; padding: 0.5rem 1.1rem;
+      border: 2px solid var(--green); text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      max-width: 100%;
+    }
+    .share-btn { background: var(--green); color: #fffaf3; }
+    .open-browser { background: #fff; color: var(--green-deep); }
+    .share-btn:hover, .open-browser:hover { filter: brightness(1.05); }
+    .share-url { margin: 0.5rem 0 0; font-size: 0.78rem; word-break: break-all; }
+    .share-status { min-height: 1.2em; margin: 0.2rem 0 0; font-weight: 700; color: var(--up); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Cash ISA</h1>
+      <p class="lede">As of Monday 30 November 2026. The three savings pots in the Trading 212 Cash ISA, at 3.85% a year.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#summary">Summary</a>
+        <a href="#tax">Tax</a>
+        <a href="#christmas">Christmas</a>
+        <a href="#family">Family savings</a>
+      </nav>
+    </header>
+
+    <section class="panel" id="summary">
+      <div class="panel-head"><h2>Summary</h2></div>
+      <p>As of Monday 30 November 2026, the account stands at £12,853.35, including interest earned of £849.31.</p>
+      <div class="metrics">
+        <div class="metric span">
+          <div class="l">Total</div>
+          <div class="n">£12,853.35</div>
+          <div class="d">Interest rate 3.85% a year</div>
+        </div>
+        <div class="metric">
+          <div class="l">Tax</div>
+          <div class="n">£5,600.00</div>
+        </div>
+        <div class="metric">
+          <div class="l">Christmas</div>
+          <div class="n">£1,997.77</div>
+        </div>
+        <div class="metric">
+          <div class="l">Family savings</div>
+          <div class="n">£4,406.27</div>
+        </div>
+        <div class="metric">
+          <div class="l">Interest earned</div>
+          <div class="n">£849.31</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tax">
+      <div class="panel-head">
+        <h2>Tax</h2>
+        <p class="pot-balance">£5,600.00</p>
+      </div>
+      <p>For the self-assessment bill.</p>
+      <p class="caption">This year’s money in and out, with a running balance.</p>
+      <article class="tx">
+        <div class="tx-when">Carried over</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£5,100.00</dd></div>
+          <div><dt>Balance</dt><dd>£5,100.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jan 2026</div>
+        <div class="tx-note">Paid in and taken out</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£1,500.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,800.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Taken out</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£4,200.00</dd></div>
+          <div><dt>Balance</dt><dd>£600.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Mar 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Apr 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,800.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">May 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,400.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jun 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,000.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jul 2026</div>
+        <div class="tx-note">Paid in and taken out</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£1,000.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,600.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Aug 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Sep 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,800.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,400.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£5,000.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Dec 2026</div>
+        <div class="tx-note">Paid 29 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£600.00</dd></div>
+          <div><dt>Balance</dt><dd>£5,600.00</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="panel" id="christmas">
+      <div class="panel-head">
+        <h2>Christmas</h2>
+        <p class="pot-balance">£1,997.77</p>
+      </div>
+      <p class="caption">This year’s money in and out, with a running balance.</p>
+      <article class="tx">
+        <div class="tx-when">Carried over</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£160.00</dd></div>
+          <div><dt>Balance</dt><dd>£160.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jan 2026</div>
+        <div class="tx-note">Paid in and taken out</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£160.00</dd></div>
+          <div><dt>Balance</dt><dd>£200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£400.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Mar 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£600.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Apr 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£800.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">May 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,000.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jun 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jul 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,400.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Aug 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,600.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Sep 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,800.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,000.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,100.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Rich&#x27;s £100</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Liz&#x27;s Christmas gift (Dune boots), 24 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£103.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,097.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Liz&#x27;s £100 (December), 25 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,197.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Rich&#x27;s £100 (December), 29 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,297.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Christmas gift from Liz (Star Wars Outlaws Gold Edition), 25 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£24.00</dd></div>
+          <div><dt>Balance</dt><dd>£2,273.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Aladdin tickets (Corn Exchange Newbury), 29 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£250.25</dd></div>
+          <div><dt>Balance</dt><dd>£2,022.75</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Christmas present for Cliff (Jelly Babies), 30 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£15.99</dd></div>
+          <div><dt>Balance</dt><dd>£2,006.76</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Christmas present for Lynn (banneton basket), 30 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£8.99</dd></div>
+          <div><dt>Balance</dt><dd>£1,997.77</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="panel" id="family">
+      <div class="panel-head">
+        <h2>Family savings</h2>
+        <p class="pot-balance">£4,406.27</p>
+      </div>
+      <p class="caption">This year’s money in and out, with a running balance.</p>
+      <article class="tx">
+        <div class="tx-when">Carried over</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£6,150.85</dd></div>
+          <div><dt>Balance</dt><dd>£6,150.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jan 2026</div>
+        <div class="tx-note">Paid in and taken out</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£250.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£160.00</dd></div>
+          <div><dt>Balance</dt><dd>£6,240.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jan 2026</div>
+        <div class="tx-note">Wages</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£160.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£400.00</dd></div>
+          <div><dt>Balance</dt><dd>£6,000.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jan 2026</div>
+        <div class="tx-note">left over tax</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£1,500.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,500.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£250.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,750.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Ben birthday</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,650.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">MOT</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£345.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,305.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Wages</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£1,570.00</dd></div>
+          <div><dt>Balance</dt><dd>£5,735.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Feb 2026</div>
+        <div class="tx-note">Holiday and van</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£1,050.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,685.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Mar 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£250.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,935.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Mar 2026</div>
+        <div class="tx-note">Holiday money</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£1,800.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,135.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Apr 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£300.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,435.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Apr 2026</div>
+        <div class="tx-note">BTTS</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,535.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Apr 2026</div>
+        <div class="tx-note">Stools fuel</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£80.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,455.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Apr 2026</div>
+        <div class="tx-note">Wages</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£75.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,380.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">May 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£300.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,680.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">May 2026</div>
+        <div class="tx-note">Oak worktop</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£225.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,455.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jun 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£500.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,955.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jun 2026</div>
+        <div class="tx-note">Car service</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£250.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,705.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jun 2026</div>
+        <div class="tx-note">Thea job</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£1,800.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£670.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,835.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jun 2026</div>
+        <div class="tx-note">Cash</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,635.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jul 2026</div>
+        <div class="tx-note">Taken out</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£350.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,285.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jul 2026</div>
+        <div class="tx-note">Keeva birthday</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£30.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,255.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jul 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,455.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Jul 2026</div>
+        <div class="tx-note">Nintendo games</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£25.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,480.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Aug 2026</div>
+        <div class="tx-note">Paid in</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£400.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,880.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Aug 2026</div>
+        <div class="tx-note">Luton car park</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£60.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,820.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Sep 2026</div>
+        <div class="tx-note">Liz watch</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£400.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£460.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,760.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Sep 2026</div>
+        <div class="tx-note">Wages</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£1,000.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,760.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Sep 2026</div>
+        <div class="tx-note">Fags</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£50.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,710.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Wages</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£250.00</dd></div>
+          <div><dt>Out</dt><dd class="out">£2,700.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,260.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Sean job</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£350.00</dd></div>
+          <div><dt>Balance</dt><dd>£910.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Taken out</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£810.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Clive</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£610.85</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Balancing figure (checked with T212 statements): 2026 started £1,030.99 too high, and £1,640.50 of 2026 pay-ins weren&#x27;t listed</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£609.51</dd></div>
+          <div><dt>Balance</dt><dd>£1,220.36</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Clive paid back</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£1,420.36</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Oct 2026</div>
+        <div class="tx-note">Wages</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£1,420.36</dd></div>
+          <div><dt>Balance</dt><dd>£0.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Monthly saving</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£250.00</dd></div>
+          <div><dt>Balance</dt><dd>£250.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Loan to Clive (owed back), 3 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£50.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Wages, 7 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£250.00</dd></div>
+          <div><dt>Balance</dt><dd>£-200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Clive paid back, 7 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£0.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Loan to Clive (owed back Sat 14 Nov), 11 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£-200.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">2027 holiday booking (probably deposit, details to follow), 14 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£120.00</dd></div>
+          <div><dt>Balance</dt><dd>£-320.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Clive paid back (loan of 11 Nov), 14 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£-120.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Loan to Clive (owed back Sat 28 Nov), 16 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£-320.00</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Paid in from Barclays (Freeway payment), 18 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£3,877.72</dd></div>
+          <div><dt>Balance</dt><dd>£3,557.72</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">November rent (to Barclays), 18 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£266.25</dd></div>
+          <div><dt>Balance</dt><dd>£3,291.47</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Wages, 20 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,191.47</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Wages, 21 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£50.00</dd></div>
+          <div><dt>Balance</dt><dd>£3,141.47</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Freeway payment (September 2026), 26 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£3,924.80</dd></div>
+          <div><dt>Balance</dt><dd>£7,066.27</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Wages, 26 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£10.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,056.27</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Loan to Clive (owed back Sat 5 Dec), 26 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£100.00</dd></div>
+          <div><dt>Balance</dt><dd>£6,956.27</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Clive paid back (16 Nov loan), 28 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£200.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,156.27</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Paid in, 29 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>In</dt><dd class="in">£250.00</dd></div>
+          <div><dt>Balance</dt><dd>£7,406.27</dd></div>
+        </dl>
+      </article>
+      <article class="tx">
+        <div class="tx-when">Nov 2026</div>
+        <div class="tx-note">Wages, 29 Nov</div>
+        <dl class="tx-facts">
+          <div><dt>Out</dt><dd class="out">£3,000.00</dd></div>
+          <div><dt>Balance</dt><dd>£4,406.27</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>About these figures</h2></div>
+      <p>Figures as at 30 November 2026, from the Cash ISA records. Interest earned is the figure from the Trading 212 app. The total matches the app.</p>
+    </section>
+
+    <footer>
+      <p>Last updated 30 November 2026</p>
+      <div class="share-bar">
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-share>Share this page</button>
+          <a class="open-browser" href="https://kk544nmsbt-sudo.github.io/savings/" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+        <p class="share-url">https://kk544nmsbt-sudo.github.io/savings/</p>
+        <p class="share-status" data-share-status aria-live="polite"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+  var SITE_VERSION = "2026-11-30-1";
+  var PAGE_URL = "https://kk544nmsbt-sudo.github.io/savings/";
+
+  (function () {
+    function checkSiteVersion() {
+      if (window.__vb) return;
+      window.__vb = true;
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          var v = d && d.version ? String(d.version) : "";
+          if (!v || v === SITE_VERSION) return;
+          var key = "site-reload-" + v;
+          try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+          var p = new URLSearchParams(location.search);
+          if (p.get("v") === v) return;
+          try { sessionStorage.setItem(key, "1"); } catch (e) {}
+          p.set("v", v);
+          location.replace(location.pathname + "?" + p.toString() + location.hash);
+        })
+        .catch(function () {})
+        .then(function () { window.__vb = false; });
+    }
+    checkSiteVersion();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkSiteVersion();
+    });
+    window.addEventListener("pageshow", checkSiteVersion);
+
+    function showCopied(el) {
+      if (!el) return;
+      el.textContent = "Link copied";
+      setTimeout(function () { el.textContent = ""; }, 2000);
+    }
+    function copyPageUrl(status) {
+      var ok = function () { showCopied(status); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(ok).catch(function () {
+          try {
+            var t = document.createElement("textarea");
+            t.value = PAGE_URL; t.setAttribute("readonly", "");
+            t.style.position = "fixed"; t.style.left = "-9999px";
+            document.body.appendChild(t); t.select();
+            document.execCommand("copy"); document.body.removeChild(t);
+            ok();
+          } catch (e) {}
+        });
+      } else {
+        try {
+          var t = document.createElement("textarea");
+          t.value = PAGE_URL; t.setAttribute("readonly", "");
+          t.style.position = "fixed"; t.style.left = "-9999px";
+          document.body.appendChild(t); t.select();
+          document.execCommand("copy"); document.body.removeChild(t);
+          ok();
+        } catch (e) {}
+      }
+    }
+    document.querySelectorAll("[data-share]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var status = btn.closest(".share-bar") && btn.closest(".share-bar").querySelector("[data-share-status]");
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: PAGE_URL }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyPageUrl(status);
+          });
+        } else {
+          copyPageUrl(status);
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

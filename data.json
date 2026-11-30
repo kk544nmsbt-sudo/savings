@@ -1,0 +1,568 @@
+{
+  "as_of": "30 November 2026",
+  "as_of_weekday": "Monday",
+  "last_updated": "30 November 2026",
+  "rate": "3.85%",
+  "total": 12853.35,
+  "interest": 849.31,
+  "pots": {
+    "tax": {
+      "name": "Tax",
+      "heading": "Tax",
+      "balance": 5600.0,
+      "intro": "For the self-assessment bill.",
+      "rows": [
+        {
+          "month": "",
+          "note": "Carried over",
+          "in": 5100.0,
+          "out": null
+        },
+        {
+          "month": "Jan 2026",
+          "note": "",
+          "in": 600.0,
+          "out": 1500.0
+        },
+        {
+          "month": "Feb 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Feb 2026",
+          "note": "",
+          "in": null,
+          "out": 4200.0
+        },
+        {
+          "month": "Mar 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Apr 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "May 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Jun 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Jul 2026",
+          "note": "",
+          "in": 600.0,
+          "out": 1000.0
+        },
+        {
+          "month": "Aug 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Sep 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Oct 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "",
+          "in": 600.0,
+          "out": null
+        },
+        {
+          "month": "Dec 2026",
+          "note": "Paid 29 Nov",
+          "in": 600.0,
+          "out": null
+        }
+      ]
+    },
+    "christmas": {
+      "name": "Christmas",
+      "heading": "Christmas",
+      "balance": 1997.77,
+      "intro": "",
+      "rows": [
+        {
+          "month": "",
+          "note": "Carried over",
+          "in": 160.0,
+          "out": null
+        },
+        {
+          "month": "Jan 2026",
+          "note": "",
+          "in": 200.0,
+          "out": 160.0
+        },
+        {
+          "month": "Feb 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Mar 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Apr 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "May 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Jun 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Jul 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Aug 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Sep 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Oct 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "",
+          "in": 100.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Rich's \u00a3100",
+          "in": 100.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Liz's Christmas gift (Dune boots), 24 Nov",
+          "in": null,
+          "out": 103.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Liz's \u00a3100 (December), 25 Nov",
+          "in": 100.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Rich's \u00a3100 (December), 29 Nov",
+          "in": 100.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Christmas gift from Liz (Star Wars Outlaws Gold Edition), 25 Nov",
+          "in": null,
+          "out": 24.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Aladdin tickets (Corn Exchange Newbury), 29 Nov",
+          "in": null,
+          "out": 250.25
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Christmas present for Cliff (Jelly Babies), 30 Nov",
+          "in": null,
+          "out": 15.99
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Christmas present for Lynn (banneton basket), 30 Nov",
+          "in": null,
+          "out": 8.99
+        }
+      ]
+    },
+    "family": {
+      "name": "Family savings",
+      "heading": "Family savings",
+      "balance": 4406.27,
+      "intro": "",
+      "rows": [
+        {
+          "month": "",
+          "note": "Carried over",
+          "in": 6150.85,
+          "out": null
+        },
+        {
+          "month": "Jan 2026",
+          "note": "",
+          "in": 250.0,
+          "out": 160.0
+        },
+        {
+          "month": "Jan 2026",
+          "note": "Wages",
+          "in": 160.0,
+          "out": 400.0
+        },
+        {
+          "month": "Jan 2026",
+          "note": "left over tax",
+          "in": 1500.0,
+          "out": null
+        },
+        {
+          "month": "Feb 2026",
+          "note": "",
+          "in": 250.0,
+          "out": null
+        },
+        {
+          "month": "Feb 2026",
+          "note": "Ben birthday",
+          "in": null,
+          "out": 100.0
+        },
+        {
+          "month": "Feb 2026",
+          "note": "MOT",
+          "in": null,
+          "out": 345.0
+        },
+        {
+          "month": "Feb 2026",
+          "note": "Wages",
+          "in": null,
+          "out": 1570.0
+        },
+        {
+          "month": "Feb 2026",
+          "note": "Holiday and van",
+          "in": null,
+          "out": 1050.0
+        },
+        {
+          "month": "Mar 2026",
+          "note": "",
+          "in": 250.0,
+          "out": null
+        },
+        {
+          "month": "Mar 2026",
+          "note": "Holiday money",
+          "in": null,
+          "out": 1800.0
+        },
+        {
+          "month": "Apr 2026",
+          "note": "",
+          "in": 300.0,
+          "out": null
+        },
+        {
+          "month": "Apr 2026",
+          "note": "BTTS",
+          "in": 100.0,
+          "out": null
+        },
+        {
+          "month": "Apr 2026",
+          "note": "Stools fuel",
+          "in": null,
+          "out": 80.0
+        },
+        {
+          "month": "Apr 2026",
+          "note": "Wages",
+          "in": null,
+          "out": 75.0
+        },
+        {
+          "month": "May 2026",
+          "note": "",
+          "in": 300.0,
+          "out": null
+        },
+        {
+          "month": "May 2026",
+          "note": "Oak worktop",
+          "in": null,
+          "out": 225.0
+        },
+        {
+          "month": "Jun 2026",
+          "note": "",
+          "in": 500.0,
+          "out": null
+        },
+        {
+          "month": "Jun 2026",
+          "note": "Car service",
+          "in": null,
+          "out": 250.0
+        },
+        {
+          "month": "Jun 2026",
+          "note": "Thea job",
+          "in": 1800.0,
+          "out": 670.0
+        },
+        {
+          "month": "Jun 2026",
+          "note": "Cash",
+          "in": null,
+          "out": 200.0
+        },
+        {
+          "month": "Jul 2026",
+          "note": "",
+          "in": null,
+          "out": 350.0
+        },
+        {
+          "month": "Jul 2026",
+          "note": "Keeva birthday",
+          "in": null,
+          "out": 30.0
+        },
+        {
+          "month": "Jul 2026",
+          "note": "",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Jul 2026",
+          "note": "Nintendo games",
+          "in": 25.0,
+          "out": null
+        },
+        {
+          "month": "Aug 2026",
+          "note": "",
+          "in": 400.0,
+          "out": null
+        },
+        {
+          "month": "Aug 2026",
+          "note": "Luton car park",
+          "in": null,
+          "out": 60.0
+        },
+        {
+          "month": "Sep 2026",
+          "note": "Liz watch",
+          "in": 400.0,
+          "out": 460.0
+        },
+        {
+          "month": "Sep 2026",
+          "note": "Wages",
+          "in": null,
+          "out": 1000.0
+        },
+        {
+          "month": "Sep 2026",
+          "note": "Fags",
+          "in": null,
+          "out": 50.0
+        },
+        {
+          "month": "Oct 2026",
+          "note": "Wages",
+          "in": 250.0,
+          "out": 2700.0
+        },
+        {
+          "month": "Oct 2026",
+          "note": "Sean job",
+          "in": null,
+          "out": 350.0
+        },
+        {
+          "month": "Oct 2026",
+          "note": "",
+          "in": null,
+          "out": 100.0
+        },
+        {
+          "month": "Oct 2026",
+          "note": "Clive",
+          "in": null,
+          "out": 200.0
+        },
+        {
+          "month": "Oct 2026",
+          "note": "Balancing figure (checked with T212 statements): 2026 started \u00a31,030.99 too high, and \u00a31,640.50 of 2026 pay-ins weren't listed",
+          "in": 609.51,
+          "out": null
+        },
+        {
+          "month": "Oct 2026",
+          "note": "Clive paid back",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Oct 2026",
+          "note": "Wages",
+          "in": null,
+          "out": 1420.36
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Monthly saving",
+          "in": 250.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Loan to Clive (owed back), 3 Nov",
+          "in": null,
+          "out": 200.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Wages, 7 Nov",
+          "in": null,
+          "out": 250.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Clive paid back, 7 Nov",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Loan to Clive (owed back Sat 14 Nov), 11 Nov",
+          "in": null,
+          "out": 200.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "2027 holiday booking (probably deposit, details to follow), 14 Nov",
+          "in": null,
+          "out": 120.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Clive paid back (loan of 11 Nov), 14 Nov",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Loan to Clive (owed back Sat 28 Nov), 16 Nov",
+          "in": null,
+          "out": 200.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Paid in from Barclays (Freeway payment), 18 Nov",
+          "in": 3877.72,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "November rent (to Barclays), 18 Nov",
+          "in": null,
+          "out": 266.25
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Wages, 20 Nov",
+          "in": null,
+          "out": 100.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Wages, 21 Nov",
+          "in": null,
+          "out": 50.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Freeway payment (September 2026), 26 Nov",
+          "in": 3924.8,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Wages, 26 Nov",
+          "in": null,
+          "out": 10.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Loan to Clive (owed back Sat 5 Dec), 26 Nov",
+          "in": null,
+          "out": 100.0
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Clive paid back (16 Nov loan), 28 Nov",
+          "in": 200.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Paid in, 29 Nov",
+          "in": 250.0,
+          "out": null
+        },
+        {
+          "month": "Nov 2026",
+          "note": "Wages, 29 Nov",
+          "in": null,
+          "out": 3000.0
+        }
+      ]
+    }
+  }
+}
