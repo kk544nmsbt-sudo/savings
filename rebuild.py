@@ -128,6 +128,40 @@ def pot_section(slug: str, pot: dict, rows: list[dict]) -> str:
     )
 
 
+def owed_section(items: list[dict]) -> str:
+    if not items:
+        body = '      <p class="caption">Nothing is marked as owed at the moment.</p>\n'
+    else:
+        rows = []
+        for item in items:
+            who = escape(str(item.get("who") or "").strip() or "—")
+            amount = money(item.get("amount"))
+            due = " ".join(str(item.get("due") or "").split())
+            detail = " ".join(str(item.get("detail") or "").split())
+            facts = [f'          <div><dt>Amount</dt><dd>{escape(gbp(amount))}</dd></div>']
+            if due:
+                facts.append(f'          <div><dt>Due</dt><dd>{escape(due)}</dd></div>')
+            note_html = f'\n        <div class="tx-note">{escape(detail)}</div>' if detail else ""
+            rows.append(
+                "      <article class=\"tx\">\n"
+                f"        <div class=\"tx-when\">{who}</div>"
+                f"{note_html}\n"
+                f"        <dl class=\"tx-facts\">\n"
+                + "\n".join(facts)
+                + "\n        </dl>\n"
+                "      </article>"
+            )
+        body = "\n".join(rows) + "\n"
+    return (
+        '    <section class="panel" id="owed">\n'
+        '      <div class="panel-head">\n'
+        "        <h2>Money owed to me</h2>\n"
+        "      </div>\n"
+        + body
+        + "    </section>"
+    )
+
+
 def render(data: dict, version: str) -> str:
     as_of = data["as_of"]
     weekday = data.get("as_of_weekday")
@@ -377,9 +411,10 @@ def render(data: dict, version: str) -> str:
       <p class="lede">As of {escape(as_of_full)}. The three savings pots in the Trading 212 Cash ISA, at {escape(rate)} a year.</p>
       <nav class="jump" aria-label="On this page">
         <a href="#summary">Summary</a>
-        <a href="#tax">Tax</a>
+        <a href="#owed">Money owed to me</a>
         <a href="#christmas">Christmas</a>
         <a href="#family">Family savings</a>
+        <a href="#tax">Tax</a>
       </nav>
     </header>
 
@@ -387,15 +422,6 @@ def render(data: dict, version: str) -> str:
       <div class="panel-head"><h2>Summary</h2></div>
       <p>As of {escape(as_of_full)}, the account stands at {escape(gbp(total))}, including interest earned of {escape(gbp(interest))}.</p>
       <div class="metrics">
-        <div class="metric span">
-          <div class="l">Total</div>
-          <div class="n">{escape(gbp(total))}</div>
-          <div class="d">Interest rate {escape(rate)} a year</div>
-        </div>
-        <div class="metric">
-          <div class="l">Tax</div>
-          <div class="n">{escape(gbp(money(tax["balance"])))}</div>
-        </div>
         <div class="metric">
           <div class="l">Christmas</div>
           <div class="n">{escape(gbp(money(christmas["balance"])))}</div>
@@ -405,17 +431,28 @@ def render(data: dict, version: str) -> str:
           <div class="n">{escape(gbp(money(family["balance"])))}</div>
         </div>
         <div class="metric">
+          <div class="l">Tax</div>
+          <div class="n">{escape(gbp(money(tax["balance"])))}</div>
+        </div>
+        <div class="metric">
           <div class="l">Interest earned</div>
           <div class="n">{escape(gbp(interest))}</div>
+        </div>
+        <div class="metric span">
+          <div class="l">Total</div>
+          <div class="n">{escape(gbp(total))}</div>
+          <div class="d">Interest rate {escape(rate)} a year</div>
         </div>
       </div>
     </section>
 
-{pot_section("tax", tax, rendered["tax"])}
+{owed_section(data.get("owed") or [])}
 
 {pot_section("christmas", christmas, rendered["christmas"])}
 
 {pot_section("family", family, rendered["family"])}
+
+{pot_section("tax", tax, rendered["tax"])}
 
     <section class="panel">
       <div class="panel-head"><h2>About these figures</h2></div>

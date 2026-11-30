@@ -564,5 +564,19 @@
         }
       ]
     }
-  }
+  },
+  "owed": [
+    {
+      "who": "Clive",
+      "amount": 100.0,
+      "due": "Saturday 5 December 2026",
+      "detail": ""
+    },
+    {
+      "who": "Freeway Medical",
+      "amount": 3211.2,
+      "due": "",
+      "detail": "October 2026 work, unpaid"
+    }
+  ]
 }
