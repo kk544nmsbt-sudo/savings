@@ -43,6 +43,83 @@ def next_version() -> str:
     return f"{today}-1"
 
 
+MONTH_SHORT = {
+    "jan": "Jan", "january": "Jan",
+    "feb": "Feb", "february": "Feb",
+    "mar": "Mar", "march": "Mar",
+    "apr": "Apr", "april": "Apr",
+    "may": "May",
+    "jun": "Jun", "june": "Jun",
+    "jul": "Jul", "july": "Jul",
+    "aug": "Aug", "august": "Aug",
+    "sep": "Sep", "sept": "Sep", "september": "Sep",
+    "oct": "Oct", "october": "Oct",
+    "nov": "Nov", "november": "Nov",
+    "dec": "Dec", "december": "Dec",
+}
+MONTH_NUM = {
+    "Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6,
+    "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12,
+}
+MONTH_TOKEN = (
+    r"Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|"
+    r"Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|"
+    r"Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?"
+)
+COLUMN_MONTH_RE = re.compile(rf"^({MONTH_TOKEN})\s+(\d{{2}}|\d{{4}})$", re.I)
+NOTE_DATE_RE = re.compile(
+    rf"(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+)?(\d{{1,2}})\s+({MONTH_TOKEN})(?:\s+(\d{{2}}|\d{{4}}))?",
+    re.I,
+)
+
+
+def month_short(token: str) -> str:
+    return MONTH_SHORT[token.lower()]
+
+
+def parse_year(raw: str) -> int:
+    year = int(raw)
+    if year < 100:
+        year += 2000
+    return year
+
+
+def parse_column_month(month: str) -> tuple[int, int, str] | None:
+    text = " ".join(str(month or "").split())
+    m = COLUMN_MONTH_RE.match(text)
+    if not m:
+        return None
+    short = month_short(m.group(1))
+    return MONTH_NUM[short], parse_year(m.group(2)), short
+
+
+def display_when(month: str, note: str) -> str:
+    """Show '01 Nov 26' when the note has a day, otherwise 'Nov 26'."""
+    column = parse_column_month(month)
+    matches = list(NOTE_DATE_RE.finditer(str(note or "")))
+    if matches:
+        # If a note has more than one date (due date then transaction date), use the last.
+        m = matches[-1]
+        day = int(m.group(1))
+        short = month_short(m.group(2))
+        if 1 <= day <= 31:
+            if m.group(3):
+                year = parse_year(m.group(3))
+            elif column:
+                year = column[1]
+                # A later calendar month than the column (e.g. Dec in a Jan row)
+                # can belong to the previous year.
+                if MONTH_NUM[short] > column[0]:
+                    year -= 1
+            else:
+                year = None
+            if year is not None:
+                return f"{day:02d} {short} {year % 100:02d}"
+    if column:
+        return f"{column[2]} {column[1] % 100:02d}"
+    return " ".join(str(note or "").split()) or "—"
+
+
 def default_note(row: dict) -> str:
     note = " ".join(str(row.get("note") or "").split())
     if note:
@@ -65,13 +142,17 @@ def running_rows(pot: dict) -> list[dict]:
         inn = money(row.get("in"))
         outn = money(row.get("out"))
         balance = round(balance + inn - outn, 2)
+        month = (row.get("month") or "").strip()
+        raw_note = " ".join(str(row.get("note") or "").split())
         out.append(
             {
-                "month": (row.get("month") or "").strip(),
+                "month": month,
+                "when": display_when(month, raw_note),
                 "note": default_note(row),
                 "in": inn,
                 "out": outn,
                 "balance": balance,
+                "has_full_date": bool(re.match(r"^\d{2} [A-Z][a-z]{2} \d{2}$", display_when(month, raw_note))),
             }
         )
     expected = money(pot["balance"])
@@ -96,9 +177,10 @@ def tx_html(row: dict) -> str:
     facts.append(
         f'          <div><dt>Balance</dt><dd>{escape(gbp(row["balance"]))}</dd></div>'
     )
-    when = escape(row["month"] or row["note"])
+    when = escape(row["when"])
     note_html = ""
-    if row["month"] and row["note"]:
+    # Keep the note text as recorded, including any date already in it.
+    if row["when"] != row["note"] and row["note"]:
         note_html = f'\n        <div class="tx-note">{escape(row["note"])}</div>'
     return (
         "      <article class=\"tx\">\n"
@@ -551,6 +633,34 @@ def render(data: dict, version: str) -> str:
 """
 
 
+def print_date_report(data: dict) -> None:
+    full = []
+    month_only = []
+    other = []
+    for slug, pot in data["pots"].items():
+        for i, row in enumerate(pot["rows"], 1):
+            month = (row.get("month") or "").strip()
+            note = " ".join(str(row.get("note") or "").split())
+            when = display_when(month, note)
+            item = f"{pot['name']} {i}: {when} — month {month or '—'}; note {note or '(none)'}"
+            if re.match(r"^\d{2} [A-Z][a-z]{2} \d{2}$", when):
+                full.append(item)
+            elif parse_column_month(month):
+                month_only.append(item)
+            else:
+                other.append(item)
+    print(f"Full dates: {len(full)}")
+    print(f"Month-only: {len(month_only)}")
+    print(f"No month column: {len(other)}")
+    if other:
+        print("No month column:")
+        for line in other:
+            print("  " + line)
+    print("Month-only rows:")
+    for line in month_only:
+        print("  " + line)
+
+
 def main() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     version = next_version()
@@ -562,6 +672,7 @@ def main() -> None:
     if not found or found.group(1) != version:
         raise SystemExit("SITE_VERSION in index.html does not match version.json")
     print(f"Wrote {HTML_PATH.name} and {VERSION_PATH.name} as {version}")
+    print_date_report(data)
 
 
 if __name__ == "__main__":
