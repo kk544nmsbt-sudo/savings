@@ -3,8 +3,8 @@
   "as_of_weekday": "Friday",
   "last_updated": "4 December 2026",
   "rate": "3.85%",
-  "total": 12953.35,
-  "interest": 849.31,
+  "total": 13033.86,
+  "interest": 879.82,
   "pots": {
     "tax": {
       "name": "Tax",
@@ -229,7 +229,7 @@
     "family": {
       "name": "Family savings",
       "heading": "Family savings",
-      "balance": 4506.27,
+      "balance": 4556.27,
       "intro": "",
       "rows": [
         {
@@ -566,6 +566,12 @@
           "month": "Dec 2026",
           "note": "Clive paid back (26 Nov loan), 4 Dec",
           "in": 100.0,
+          "out": null
+        },
+        {
+          "month": "Dec 2026",
+          "note": "Paid in (from Invest), 1 Dec",
+          "in": 50.0,
           "out": null
         }
       ]
