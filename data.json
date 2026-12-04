@@ -1,9 +1,9 @@
 {
-  "as_of": "30 November 2026",
-  "as_of_weekday": "Monday",
-  "last_updated": "30 November 2026",
+  "as_of": "4 December 2026",
+  "as_of_weekday": "Friday",
+  "last_updated": "4 December 2026",
   "rate": "3.85%",
-  "total": 12853.35,
+  "total": 12953.35,
   "interest": 849.31,
   "pots": {
     "tax": {
@@ -229,7 +229,7 @@
     "family": {
       "name": "Family savings",
       "heading": "Family savings",
-      "balance": 4406.27,
+      "balance": 4506.27,
       "intro": "",
       "rows": [
         {
@@ -561,17 +561,17 @@
           "note": "Wages, 29 Nov",
           "in": null,
           "out": 3000.0
+        },
+        {
+          "month": "Dec 2026",
+          "note": "Clive paid back (26 Nov loan), 4 Dec",
+          "in": 100.0,
+          "out": null
         }
       ]
     }
   },
   "owed": [
-    {
-      "who": "Clive",
-      "amount": 100.0,
-      "due": "Saturday 5 December 2026",
-      "detail": ""
-    },
     {
       "who": "Freeway Medical",
       "amount": 3211.2,
